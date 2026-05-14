@@ -1,0 +1,5 @@
+# Local artifacts that may contain credentials
+tg_anime_backend.zip
+*.session
+*.db
+__pycache__/

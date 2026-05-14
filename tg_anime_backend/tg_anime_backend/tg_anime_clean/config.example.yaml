@@ -1,0 +1,75 @@
+# Copy to config.yaml and fill in your own credentials.
+# The real config.yaml is git-ignored on purpose — it contains a Quark
+# cookie + TMDB bearer + OpenList admin password.
+
+telethon:
+  # Path to your already-logged-in Telethon session file.
+  session_path: "C:/Users/15797/.config/pansearch/tg.session"
+  api_id: 17349
+  api_hash: "344583e45741c457fe1862106095a5eb"
+  device_model: "Desktop"
+  system_version: "Windows 10"
+  app_version: "4.16.8 x64"
+  lang_code: "zh"
+  system_lang_code: "zh-CN"
+  proxy:
+    type: "socks5"
+    host: "127.0.0.1"
+    port: 7897
+
+# Empty list = don't auto-scan any subgroup channel; rely on /anime/search instead.
+channels: []
+
+paths:
+  data_dir: "C:/Users/15797/AppData/Local/tg_anime"
+  media_root: "D:/Anime"
+  log_dir: "C:/Users/15797/AppData/Local/tg_anime/logs"
+
+proxy:
+  host: "0.0.0.0"
+  port: 8080
+  chunk_size: 65536
+  request_size: 524288         # 512 KB — Telegram's per-request cap
+  parallel_connections: 8
+  parallel_workers: 8           # legacy alias
+  worker_queue_size: 4
+
+indexer:
+  interval_minutes: 15
+  max_messages_per_run: 200
+  video_mime_prefixes:
+    - "video/"
+  skip_patterns:
+    - "(?i)\\bPV\\d?\\b"
+    - "(?i)\\bCM\\d?\\b"
+    - "(?i)NCOP|NCED|menu|preview"
+
+emby:
+  enabled: false
+  url: "http://127.0.0.1:8096"
+  api_key: ""
+
+tmdb:
+  enabled: false
+  api_key: ""
+  language: "zh-CN"
+  # v4 read-access token (Bearer). Or set the TMDB_BEARER env var.
+  bearer: "PASTE_YOUR_TMDB_V4_TOKEN_HERE"
+
+logging:
+  level: "INFO"
+
+# ---- TV / movie pipeline (Oscar4KBot + Quark + OpenList) -------------------
+tv:
+  bot_username: "Oscar4KBot"
+  bot_command: "/s"
+  bot_settle_sec: 6.0
+
+  openlist_url: "http://127.0.0.1:5244"
+  openlist_user: "admin"
+  openlist_password: "PASTE_OPENLIST_ADMIN_PASSWORD"
+
+  # Browser F12 → Application → Cookies → pan.quark.cn → join with "; "
+  # Cookies usually expire in 7-30 days; refresh when /tv/play starts 502'ing.
+  quark_cookie: |
+    PASTE_FULL_QUARK_COOKIE_STRING_HERE
