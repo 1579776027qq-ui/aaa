@@ -1,0 +1,25 @@
+# ============================================================================
+# Append this `tv:` block to the end of your config.yaml. It holds all the
+# config the 影视 (Movie/TV) pipeline needs (Quark + OpenList + bot).
+#
+# !! WARNING !!  config.yaml contains sensitive credentials (API tokens,
+# Quark cookies). DO NOT commit it to git. config.yaml is git-ignored;
+# this file is the placeholder/template you copy from.
+# ============================================================================
+tv:
+  # —— Telegram bot ——
+  bot_username: "Oscar4KBot"
+  bot_command: "/s"
+  # How long we keep collecting "late-arriving" replies after the bot answers (seconds).
+  bot_settle_sec: 6.0
+
+  # —— OpenList (your local 5244) ——
+  openlist_url: "http://127.0.0.1:5244"
+  openlist_user: "admin"
+  openlist_password: "PASTE_OPENLIST_ADMIN_PASSWORD"
+
+  # —— Quark cookie ——
+  # Browser F12 → Application → Cookies → pan.quark.cn → join with "; "
+  # Cookies expire in 7-30 days; refresh when /tv/play starts 502'ing.
+  quark_cookie: |
+    PASTE_FULL_QUARK_COOKIE_STRING_HERE

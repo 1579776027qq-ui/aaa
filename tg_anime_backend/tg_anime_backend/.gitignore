@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.session
+*.exe
+data/
+.env
+*.db
+*.log
+logs/
+.claude/
+# Real credentials (Quark cookie, TMDB bearer, OpenList password) live here.
+# Use config.example.yaml as a template instead.
+config.yaml
+!config_tv_section.yaml
+!tg_anime/config.yaml
